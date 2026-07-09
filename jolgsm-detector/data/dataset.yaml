@@ -1,0 +1,17 @@
+# AI-Hub 173 통제환경 bbox 서브셋 기반 8클래스 부위 감지
+# path: sample_dataset.py로 균형 샘플링해 배치한 위치
+# train/val: split_dataset.py로 인물 leakage 없이 분할된 하위 폴더
+path: ./data/dataset
+train: images/train
+val: images/val
+
+nc: 8
+names:
+  0: face
+  1: eye_open
+  2: eye_closed
+  3: mouth_closed
+  4: mouth_open
+  5: yawn
+  6: phone
+  7: cigar

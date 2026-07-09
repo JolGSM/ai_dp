@@ -32,9 +32,9 @@ _TABLE_MAX_ROWS = 12
 @dataclass
 class _EpochRow:
     epoch: int
-    box_loss: float = 0.0
+    giou_loss: float = 0.0
     cls_loss: float = 0.0
-    dfl_loss: float = 0.0
+    l1_loss: float = 0.0
     map50: float = 0.0
     map50_95: float = 0.0
     duration: float = 0.0
@@ -71,9 +71,9 @@ class CLIVisualizer:
             header_style="bold magenta",
         )
         t.add_column("Epoch",     justify="right", width=7)
-        t.add_column("box_loss",  justify="right", width=9)
+        t.add_column("giou_loss", justify="right", width=9)
         t.add_column("cls_loss",  justify="right", width=9)
-        t.add_column("dfl_loss",  justify="right", width=9)
+        t.add_column("l1_loss",   justify="right", width=9)
         t.add_column("mAP50",     justify="right", width=7)
         t.add_column("mAP50-95",  justify="right", width=10)
         t.add_column("time",      justify="right", width=7)
@@ -81,9 +81,9 @@ class CLIVisualizer:
         for row in self._history[-_TABLE_MAX_ROWS:]:
             t.add_row(
                 str(row.epoch),
-                f"{row.box_loss:.4f}",
+                f"{row.giou_loss:.4f}",
                 f"{row.cls_loss:.4f}",
-                f"{row.dfl_loss:.4f}",
+                f"{row.l1_loss:.4f}",
                 f"{row.map50:.4f}",
                 f"{row.map50_95:.4f}",
                 f"{row.duration:.0f}s",
@@ -136,9 +136,9 @@ class CLIVisualizer:
 
         self._history.append(_EpochRow(
             epoch=trainer.epoch + 1,
-            box_loss=losses[0] if len(losses) > 0 else 0.0,
+            giou_loss=losses[0] if len(losses) > 0 else 0.0,
             cls_loss=losses[1] if len(losses) > 1 else 0.0,
-            dfl_loss=losses[2] if len(losses) > 2 else 0.0,
+            l1_loss=losses[2] if len(losses) > 2 else 0.0,
             map50=m.get("metrics/mAP50(B)", 0.0),
             map50_95=m.get("metrics/mAP50-95(B)", 0.0),
             duration=duration,
