@@ -1,27 +1,28 @@
 [project]
 name = "jolgsm-detector"
 version = "0.1.0"
-requires-python = ">=3.10"
+description = "RT-DETR distraction detection pipeline for JolGSM"
+requires-python = ">=3.11"
 dependencies = [
-    "ultralytics>=8.3.0",
-    "torch>=2.2.0",
-    "torchvision>=0.17.0",
-    "pillow>=10.0.0",
-    "pyyaml>=6.0",
-    "tqdm>=4.66.0",
-    "numpy>=1.26.0",
-    "opencv-python>=4.9.0",
-    "rich>=13.7.0",
+    "torch",
+    "torchvision",
+    "ultralytics",
+    "opencv-python",
+    "pillow",
+    "pyyaml",
+    "tqdm",
+    "rich>=15.0.0",
 ]
 
-[project.optional-dependencies]
-dev = [
-    "jupyter>=1.0.0",
-    "ipykernel>=6.0.0",
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cuda" },
+]
+torchvision = [
+    { index = "pytorch-cuda" },
 ]
 
-[tool.uv]
-dev-dependencies = [
-    "jupyter>=1.0.0",
-    "ipykernel>=6.0.0",
-]
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
