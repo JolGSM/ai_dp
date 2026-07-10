@@ -1,0 +1,26 @@
+# Model weights
+*.pt
+*.pth
+
+# Data directories
+jolgsm-detector/data/raw/
+jolgsm-detector/data/processed/
+
+# Training outputs
+jolgsm-detector/runs/
+jolgsm-detector/outputs/
+runs/
+
+# Claude internals
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
