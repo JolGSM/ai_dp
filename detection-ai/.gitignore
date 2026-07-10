@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+*.pt
+*.log
+*.err
+.env
+
+# runs/ 전체는 제외하되, 최종 학습 모델(best.pt) 하나만 예외로 포함
+runs/*
+!runs/detect
+runs/detect/*
+!runs/detect/train_full
+runs/detect/train_full/*
+!runs/detect/train_full/weights
+runs/detect/train_full/weights/*
+!runs/detect/train_full/weights/best.pt

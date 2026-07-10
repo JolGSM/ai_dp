@@ -1,0 +1,13 @@
+# YOLO 데이터셋 설정 (detection-ai/ 기준 상대 경로)
+path: ../data/yolo
+train: images/train
+val: images/val
+
+names:
+  0: face
+  1: eye_open
+  2: eye_closed
+  3: mouth_open
+  4: mouth_closed
+  5: phone
+  6: cigar
