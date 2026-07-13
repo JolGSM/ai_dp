@@ -16,15 +16,6 @@ dependencies = [
     "huggingface-hub>=1.23.0",
 ]
 
-[project.scripts]
-train = "finetune_study:main"
-
-[tool.uv]
-package = true
-
-[tool.setuptools]
-py-modules = ["finetune_study"]
-
 [tool.uv.sources]
 torch = [
     { index = "pytorch-cuda" },
