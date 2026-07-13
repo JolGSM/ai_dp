@@ -13,6 +13,7 @@ dependencies = [
     "tqdm",
     "rich>=15.0.0",
     "mediapipe>=0.10.35",
+    "huggingface-hub>=1.23.0",
 ]
 
 [tool.uv.sources]
