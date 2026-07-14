@@ -35,6 +35,7 @@ from ultralytics import RTDETR
 
 ROOT = Path(__file__).parent
 YAML = ROOT / "data" / "dataset.yaml"
+DEFAULT_WEIGHTS = ROOT / ".." / "runs" / "detect" / "runs" / "distraction_rtdetr" / "weights" / "best.pt"
 
 console = Console()
 
@@ -244,7 +245,10 @@ def main():
         model.train(resume=True)
         return
 
-    model = RTDETR("rtdetr-l.pt")
+    if not DEFAULT_WEIGHTS.exists():
+        raise RuntimeError(f"Base checkpoint not found: {DEFAULT_WEIGHTS.resolve()}")
+
+    model = RTDETR(str(DEFAULT_WEIGHTS))
     model.add_callback("on_train_start", on_train_start)
     model.add_callback("on_train_epoch_start", on_train_epoch_start)
     model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
