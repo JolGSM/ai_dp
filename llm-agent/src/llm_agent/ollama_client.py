@@ -1,10 +1,13 @@
 import json
+import logging
 from typing import Optional
 
 import httpx
 
 from .config import settings
 from .exceptions import AiNotConfigured, AiServiceUnavailable
+
+logger = logging.getLogger(__name__)
 
 
 class OllamaClient:
@@ -16,7 +19,10 @@ class OllamaClient:
     async def generate(self, system_prompt: str, user_message: str) -> str:
         """Generate text using Ollama with JSON format constraint."""
         if not self.base_url or not self.model:
+            logger.error("Ollama configuration missing")
             raise AiNotConfigured("Ollama base URL or model not configured")
+
+        logger.debug(f"Calling Ollama: model={self.model}, timeout={self.timeout}s")
 
         payload = {
             "model": self.model,
@@ -36,7 +42,9 @@ class OllamaClient:
                 )
                 response.raise_for_status()
                 data = response.json()
-                return data.get("message", {}).get("content", "")
+                content = data.get("message", {}).get("content", "")
+                logger.debug(f"Ollama response received: {len(content)} chars")
+                return content
         except httpx.ConnectError as e:
             raise AiServiceUnavailable(f"Cannot connect to Ollama: {str(e)}")
         except httpx.TimeoutException as e:
