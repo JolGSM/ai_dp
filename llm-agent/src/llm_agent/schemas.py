@@ -29,4 +29,4 @@ class GenerateRequest(BaseModel):
 
 
 class GenerateResponse(BaseModel):
-    content: ContentType = Field(discriminator="type", default=None)
+    content: ContentType

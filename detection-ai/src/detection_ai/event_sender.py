@@ -1,11 +1,14 @@
 import asyncio
 import json
+import logging
 from datetime import datetime
 from typing import Optional
 
 import httpx
 
 from .config import settings
+
+logger = logging.getLogger(__name__)
 
 
 class EventSender:
@@ -32,7 +35,7 @@ class EventSender:
             return True
 
         if not self.session_id:
-            print(f"[EventSender] No session_id configured, skipping send")
+            logger.warning("No session_id configured, skipping send")
             return False
 
         payload = {
@@ -51,25 +54,25 @@ class EventSender:
 
                 response = await client.post(url, json=payload, headers=headers)
                 response.raise_for_status()
-                print(f"[EventSender] Event sent: {event_type} ({start_time} ~ {end_time})")
+                logger.info(f"Event sent: {event_type} ({start_time} ~ {end_time})")
                 return True
         except httpx.ConnectError as e:
-            print(f"[EventSender] Connection error: {str(e)}")
+            logger.error(f"Connection error: {str(e)}")
             return False
         except httpx.TimeoutException as e:
-            print(f"[EventSender] Timeout error: {str(e)}")
+            logger.error(f"Timeout error: {str(e)}")
             return False
         except httpx.HTTPStatusError as e:
-            print(f"[EventSender] HTTP error {e.response.status_code}: {e.response.text}")
+            logger.error(f"HTTP error {e.response.status_code}: {e.response.text}")
             return False
         except Exception as e:
-            print(f"[EventSender] Unexpected error: {str(e)}")
+            logger.error(f"Unexpected error: {str(e)}")
             return False
 
     def _print_event(self, event_type: str, start_time: datetime, end_time: datetime):
-        """Print event in demo mode."""
+        """Log event in demo mode."""
         duration = (end_time - start_time).total_seconds()
-        print(
+        logger.info(
             f"[DEMO] Event: {event_type:12} | "
             f"Start: {start_time.strftime('%H:%M:%S')} | "
             f"End: {end_time.strftime('%H:%M:%S')} | "

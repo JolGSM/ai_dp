@@ -22,14 +22,32 @@ class DetectionPipeline:
 
         # Initialize detectors
         logger.info("Initializing detection models...")
-        self.model = YOLO(settings.cv_model_path)
-        self.mp_face_mesh = mp.solutions.face_mesh.FaceMesh(
-            static_image_mode=False,
-            max_num_faces=1,
-            refine_landmarks=True,
-            min_detection_confidence=0.5,
-            min_tracking_confidence=0.5,
-        )
+
+        try:
+            model_path = Path(settings.cv_model_path)
+            if not model_path.exists():
+                raise FileNotFoundError(f"Model file not found: {model_path}")
+            self.model = YOLO(settings.cv_model_path)
+            logger.info(f"YOLO model loaded: {settings.cv_model_path}")
+        except FileNotFoundError as e:
+            logger.error(f"Model initialization failed: {e}")
+            raise
+        except Exception as e:
+            logger.error(f"YOLO initialization error: {e}")
+            raise
+
+        try:
+            self.mp_face_mesh = mp.solutions.face_mesh.FaceMesh(
+                static_image_mode=False,
+                max_num_faces=1,
+                refine_landmarks=True,
+                min_detection_confidence=0.5,
+                min_tracking_confidence=0.5,
+            )
+            logger.info("MediaPipe face_mesh initialized")
+        except Exception as e:
+            logger.error(f"MediaPipe initialization error: {e}")
+            raise
 
         self.drowsiness_detector = DrowsinessDetector(fps=30)
         self.distraction_detector = DistractionDetector()

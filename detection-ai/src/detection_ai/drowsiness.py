@@ -65,7 +65,3 @@ class DrowsinessDetector:
             is_drowsy = False
 
         return is_drowsy
-
-    def reset(self):
-        """Reset internal state."""
-        self.perclos_window.clear()

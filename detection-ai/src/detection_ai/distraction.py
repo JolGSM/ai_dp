@@ -41,7 +41,3 @@ class DistractionDetector:
                 return True
 
         return False
-
-    def reset(self):
-        """Reset internal state (if any)."""
-        pass
