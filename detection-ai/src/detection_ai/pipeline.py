@@ -11,6 +11,7 @@ from .distraction import DistractionDetector
 from .drowsiness import DrowsinessDetector
 from .event_buffer import EventBuffer
 from .event_sender import EventSender
+from .metrics import EventMetrics
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +54,7 @@ class DetectionPipeline:
         self.distraction_detector = DistractionDetector()
         self.event_buffer = EventBuffer()
         self.event_sender = EventSender(session_id=self.session_id)
+        self.metrics = EventMetrics()
 
         logger.info("Initialization complete")
 
@@ -94,10 +96,16 @@ class DetectionPipeline:
                 # Check for event transitions
                 drowsy_event = self.event_buffer.update_drowsy(is_drowsy)
                 if drowsy_event:
+                    event_type, start_time, end_time = drowsy_event
+                    duration = (end_time - start_time).total_seconds()
+                    self.metrics.add_drowsy_event(duration)
                     asyncio.create_task(self.event_sender.send_event(*drowsy_event))
 
                 distraction_event = self.event_buffer.update_distraction(is_distracted)
                 if distraction_event:
+                    event_type, start_time, end_time = distraction_event
+                    duration = (end_time - start_time).total_seconds()
+                    self.metrics.add_distraction_event(duration)
                     asyncio.create_task(self.event_sender.send_event(*distraction_event))
 
                 # Draw visualization
@@ -112,6 +120,7 @@ class DetectionPipeline:
         finally:
             cap.release()
             cv2.destroyAllWindows()
+            self.metrics.print_summary()
             logger.info("Detection loop ended")
 
     def _extract_eye_landmarks(self, face_results, h: int, w: int):
