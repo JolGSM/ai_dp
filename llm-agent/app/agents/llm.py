@@ -1,5 +1,6 @@
-"""LLM 팩토리: 환경변수(LLM_PROVIDER)에 따라 Ollama/Claude를 생성한다."""
+"""LLM 팩토리: LLM_MODEL 환경변수(provider/model 형식)로 어떤 LLM이든 교체 가능."""
 
+from langchain.chat_models import init_chat_model
 from langchain_core.language_models.chat_models import BaseChatModel
 
 from app.core.config import settings
@@ -7,24 +8,13 @@ from app.core.exceptions import AiNotConfigured
 
 
 def create_llm() -> BaseChatModel:
-    if settings.llm_provider == "ollama":
-        from langchain_ollama import ChatOllama
+    if not settings.llm_model:
+        raise AiNotConfigured()
 
-        return ChatOllama(
-            base_url=settings.ollama_base_url,
-            model=settings.ollama_model,
-            temperature=0.3,
-            format="json",  # JSON 강제 출력 (구조화 피드백 파싱용)
-        )
-    if settings.llm_provider == "anthropic":
-        if not settings.anthropic_api_key:
-            raise AiNotConfigured()
-        from langchain_anthropic import ChatAnthropic
+    kwargs = {"temperature": 0.3}
+    if settings.llm_api_key:
+        kwargs["api_key"] = settings.llm_api_key
+    if settings.llm_base_url:
+        kwargs["base_url"] = settings.llm_base_url
 
-        return ChatAnthropic(
-            api_key=settings.anthropic_api_key,
-            model=settings.anthropic_model,
-            temperature=0.3,
-            max_tokens=1024,
-        )
-    raise AiNotConfigured()
+    return init_chat_model(settings.llm_model, **kwargs)
