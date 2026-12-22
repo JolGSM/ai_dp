@@ -28,6 +28,21 @@ uv run python -m detection_ai.realtime --weights runs/detect/train/weights/best.
 uv run pytest
 ```
 
+## 경량 상태 분류 모델 학습 (MobileNetV3-Small)
+
+CPU 실시간용 눈 감김/입 벌림 분류 모델 (약 1.52M 파라미터). 데이터 추출까지는 YOLO와 같고,
+YOLO 변환은 필요 없다.
+
+```bash
+uv sync
+uv run python scripts/extract_dataset.py --persons-per-env 10   # 이미 data/raw/가 있으면 생략
+uv run python scripts/prepare_crops.py                          # 눈/입 크롭 + 인물 단위 분할
+uv run python scripts/train_state.py                            # 학습 + 평가 + ONNX 저장
+```
+
+결과는 `runs/state/train/` 의 `best.pt`, `model.onnx`, `metrics.json`(임계값, test 성능)에 저장된다.
+실시간 데모(`detection_ai.realtime`)는 아직 YOLO 가중치만 사용한다.
+
 ## 백엔드 연동
 
 이벤트 종료 시 `POST /ai/cv/sessions/{session_id}/events` 로 전송한다.
