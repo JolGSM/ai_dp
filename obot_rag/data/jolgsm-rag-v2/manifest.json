@@ -1,0 +1,17 @@
+{
+  "obot_template_version": "1.0.0",
+  "slug": "jolgsm-rag-v2",
+  "embedding_mode": "obot",
+  "embedding_model": "obot-embed",
+  "dim": 1024,
+  "normalized": true,
+  "content_hash": "cf9f88a2060505293d70c3799bcfdb6b17c6177fc041b763b6e9db4a239074b6",
+  "chunk_count": 24,
+  "shards": [
+    {
+      "file": "embeddings-000.f16.npy",
+      "rows": 24,
+      "sha256": "2410c5891e4f3511a99ea4335eeb7811621840066f8ff75102555b7ddc6e2fca"
+    }
+  ]
+}
