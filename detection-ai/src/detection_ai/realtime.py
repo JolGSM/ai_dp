@@ -12,6 +12,7 @@ import cv2
 
 from detection_ai.backend_client import BackendClient
 from detection_ai.detector import PartDetector
+from detection_ai.stream_client import StreamClient
 from detection_ai.temporal import EventDetector
 
 
@@ -26,6 +27,8 @@ def main() -> None:
     detector = PartDetector(args.weights)
     event_detector = EventDetector()
     client = BackendClient()
+    stream = StreamClient()
+    stream.start()
     print(f"백엔드 전송: {'활성' if client.enabled else '비활성 (콘솔 출력만)'}")
 
     cap = cv2.VideoCapture(args.camera)
@@ -53,6 +56,7 @@ def main() -> None:
             cv2.putText(annotated, f"PERCLOS {event_detector.perclos:.2f}  [{status}]",
                         (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8,
                         (0, 0, 255) if status != "normal" else (0, 255, 0), 2)
+            stream.send_frame(annotated, status, event_detector.perclos)
             cv2.imshow("detection-ai", annotated)
 
             if cv2.waitKey(1) & 0xFF == ord("q"):
