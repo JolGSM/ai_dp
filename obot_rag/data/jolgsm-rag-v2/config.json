@@ -1,0 +1,15 @@
+{
+  "id_field": "id",
+  "text_fields": ["title", "content", "keywords", "steps", "notes", "location"],
+  "numeric_fields": [],
+  "filter_fields": ["location"],
+  "display_fields": ["title", "location", "content", "steps", "notes", "url"],
+  "doc_summary": "JolGSM(\uc878GSM) \ud559\uc2b5 \uad00\ub9ac \uc11c\ube44\uc2a4\uc758 \uc0ac\uc6a9 \uc548\ub0b4 \ubb38\uc11c\uc785\ub2c8\ub2e4. \ub85c\uadf8\uc778, \uce98\ub9b0\ub354, \ud559\uc2b5 \uc138\uc158, \uc878\uc74c\u00b7\ub534\uc9d3 \uac10\uc9c0, \uc6f9 \ucc28\ub2e8, \uc2a4\ud130\ub514\ub8f8, AI \ud53c\ub4dc\ubc31, \ud1b5\uacc4, \uc131\ucde8(\uc2a4\ud2b8\ub9ad\u00b7\ubc43\uc9c0) \uae30\ub2a5\uc744 \ud56d\ubaa9\ubcc4\ub85c \uc124\uba85\ud569\ub2c8\ub2e4.",
+  "default_top_k": 4,
+  "query_task": "Find the JolGSM user-guide entries that best answer a user\u0027s question about how to use a feature, its steps, limits, or troubleshooting.",
+  "slug": "jolgsm-rag-v2",
+  "document": "jolgsm_rag_v2.json",
+  "obot_template_version": "1.0.0",
+  "config_source": "claude",
+  "obot_base_url": "https://obot.https.gsmsv.site/api/v1"
+}
