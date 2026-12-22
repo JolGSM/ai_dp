@@ -6,3 +6,8 @@ dataset/
 
 # 개인 로컬 Claude Code 설정
 .claude/
+
+# 챗봇 서버 (FastAPI)
+.env
+.venv/
+__pycache__/

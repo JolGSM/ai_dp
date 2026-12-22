@@ -1,0 +1,10 @@
+[project]
+name = "jolgsm-chatbot"
+version = "0.1.0"
+description = "JolGSM 사용법 안내 챗봇 서버"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.139.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn[standard]>=0.51.0",
+]
